@@ -1,0 +1,2812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DRAMA PLAY</title>
+    
+    <!-- ফ্যাভিকন -->
+    <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23f39c12'>🎬</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23f39c12'>🎬</text></svg>">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* ===== সম্পূর্ণ CSS ===== */
+        :root { 
+            --theme-color: #f39c12; 
+            --bg-color: #0d0e12; 
+            --secondary-bg: #1c1e24; 
+            --text-color: #ffffff; 
+            --card-text: #e0e0e0; 
+            --play-color: #ffffff; 
+            --main-blue: #1d9bf0;
+            --star-yellow: #FFD700;
+            --add-green: #2ecc71;
+            --header-bg: #0d0e12;
+        }
+        body.light-mode { 
+            --bg-color: #ffffff; 
+            --secondary-bg: #f0f2f5; 
+            --text-color: #1c1e21; 
+            --card-text: #444; 
+            --play-color: #000000;
+            --header-bg: #ffffff;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            padding-bottom: 0;
+            overflow-x: hidden; 
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ===== ওয়েলকাম স্প্ল্যাশ ===== */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeOut 0.5s ease 2.5s forwards;
+            pointer-events: none;
+        }
+        
+        .splash-logo {
+            font-family: 'Audiowide', cursive;
+            font-size: 48px;
+            color: var(--theme-color);
+            text-align: center;
+            animation: zoomIn 0.5s ease;
+        }
+        
+        .splash-logo span {
+            font-family: 'Inter', sans-serif;
+            color: var(--play-color);
+            font-size: 36px;
+            margin-left: 5px;
+            font-weight: 500;
+        }
+        
+        @keyframes zoomIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* --- Header --- */
+        .top-header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 12px 15px; 
+            background: var(--header-bg); 
+            position: sticky; 
+            top: -100px;
+            z-index: 2000; 
+            gap: 5px; 
+            height: 60px; 
+            border-bottom: 1px solid #33333340;
+            transition: top 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        .top-header.visible {
+            top: 0;
+        }
+        @media (min-width: 769px) { .top-header { padding: 12px 50px; } }
+        
+        .logo { 
+            font-family: 'Audiowide', cursive; 
+            font-size: 28px; 
+            color: var(--theme-color); 
+            text-transform: uppercase; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center;
+            line-height: 1;
+            letter-spacing: 1px;
+        }
+        .logo span { 
+            font-family: 'Inter', sans-serif;
+            color: var(--play-color); 
+            margin-left: 2px; 
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .search-container { flex-grow: 1; margin: 0 10px; position: relative; max-width: 500px; }
+        .search-box { display: flex; align-items: center; background: var(--secondary-bg); border-radius: 8px; padding: 6px 14px; border: 1px solid #33333340; height: 36px; transition: all 0.2s; }
+        .search-box:focus-within { border-color: var(--theme-color); box-shadow: 0 0 0 2px rgba(243, 156, 18, 0.1); }
+        .search-box input { background: transparent; border: none; color: var(--text-color); outline: none; width: 100%; font-size: 13px; font-weight: 400; }
+        .search-box input::placeholder { color: #888; font-weight: 300; }
+        .search-box i { font-size: 15px; color: #888; }
+
+        /* --- Slider --- */
+        .slider-section { 
+            position: relative; 
+            width: 100%; 
+            height: 200px; 
+            overflow: hidden; 
+            margin: 10px auto; 
+            max-width: 1200px; 
+        }
+        .slider-wrapper { 
+            display: flex; 
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+            height: 100%; 
+        }
+        .slide { 
+            min-width: 100%; 
+            padding: 0 12px; 
+            position: relative; 
+            height: 100%; 
+            cursor: pointer; 
+        }
+        .slide img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            border-radius: 12px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+        }
+        .slider-title { 
+            position: absolute; 
+            bottom: 15px; 
+            left: 25px; 
+            font-size: 16px; 
+            font-weight: 700; 
+            color: #fff; 
+            text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+            z-index: 10;
+            letter-spacing: 0.5px;
+        }
+        .s-badge { 
+            position: absolute; 
+            bottom: 0; 
+            right: 12px;
+            background: var(--theme-color); 
+            color: #fff; 
+            font-size: 7px; 
+            padding: 3px 8px; 
+            border-top-left-radius: 6px; 
+            font-weight: 700; 
+            z-index: 11;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- Grid & Poster Badge --- */
+        .movie-grid { 
+            display: grid; 
+            gap: 12px; 
+            padding: 0 12px 20px; 
+            max-width: 1200px; 
+            margin: auto; 
+        }
+        
+        @media (max-width: 768px) { 
+            .movie-grid { 
+                grid-template-columns: repeat(3, 1fr) !important; 
+                gap: 8px;
+            } 
+        }
+        
+        @media (min-width: 769px) { 
+            .movie-grid { 
+                grid-template-columns: repeat(6, 1fr) !important; 
+                gap: 15px;
+            } 
+        }
+
+        .poster-box { 
+            position: relative; 
+            width: 100%; 
+            aspect-ratio: 9/13; 
+            border-radius: 10px; 
+            overflow: hidden; 
+            background: #1c1e24; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            cursor: pointer; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            transition: transform 0.2s;
+        }
+        .poster-box:hover { transform: scale(1.02); }
+        .poster-box img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .poster-badge { 
+            position: absolute; 
+            top: 0; 
+            right: 0; 
+            background: var(--theme-color); 
+            color: #fff; 
+            font-size: 6px; 
+            padding: 2px 5px; 
+            font-weight: 700; 
+            border-bottom-left-radius: 6px; 
+            z-index: 5; 
+            letter-spacing: 0.5px;
+        }
+        
+        .poster-overlay { 
+            position: absolute; 
+            bottom: 8px;
+            left: 0;
+            width: 100%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-size: 9px; 
+            color: #fff; 
+            z-index: 6; 
+            padding: 0 10px;
+            font-weight: 500;
+        }
+        
+        .poster-overlay span:first-child {
+            background: transparent;
+            padding: 0;
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+        }
+        
+        .rating-bg {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            background: transparent;
+            padding: 0;
+            font-weight: 600;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+        }
+
+        .section-header { 
+            padding: 12px 15px 8px 15px; 
+            font-size: 18px; 
+            font-weight: 800; 
+            display: flex; 
+            align-items: center; 
+            margin: 15px auto 5px auto; 
+            max-width: 1200px; 
+            letter-spacing: 0.5px;
+            text-transform: none;
+            color: var(--text-color);
+        }
+        .section-header::before { 
+            content: ''; 
+            width: 4px; 
+            height: 20px; 
+            background: var(--theme-color); 
+            margin-right: 12px; 
+            border-radius: 4px; 
+        }
+
+        /* --- Sidebar & Overlay (হাফ স্ক্রিন) --- */
+        .sidebar { 
+            position: fixed; 
+            top: 0; 
+            left: -100%; 
+            width: 50%; 
+            max-width: 280px; 
+            height: 100%; 
+            background: var(--bg-color); 
+            z-index: 3001; 
+            transition: 0.3s; 
+            padding: 0; 
+            border-right: 1px solid #333; 
+            overflow-y: auto;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.5);
+        }
+        .sidebar.active { left: 0; }
+        .sidebar-overlay { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.8); 
+            display: none; 
+            z-index: 3000; 
+        }
+        .sidebar-overlay.active { display: block; }
+
+        /* অ্যাকাউন্ট সেকশন */
+        .sidebar-account {
+            background: linear-gradient(135deg, var(--secondary-bg), var(--bg-color));
+            padding: 15px 10px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+        .account-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--theme-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 24px;
+            color: #000;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+        .account-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+        .account-email {
+            font-size: 10px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+        .login-btn {
+            background: var(--theme-color);
+            color: #000;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .login-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* মেনু আইটেম */
+        .sidebar-menu {
+            padding: 8px 0;
+        }
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            color: var(--card-text);
+            border-left: 3px solid transparent;
+        }
+        .menu-item i {
+            width: 20px;
+            font-size: 16px;
+            color: var(--theme-color);
+        }
+        .menu-item span {
+            font-size: 13px;
+            font-weight: 500;
+        }
+        .menu-item:hover {
+            background: transparent;
+        }
+        .menu-item.active {
+            background: var(--theme-color);
+            color: #000;
+            border-left-color: #fff;
+        }
+        .menu-item.active i {
+            color: #000;
+        }
+        .menu-divider {
+            height: 1px;
+            background: #333;
+            margin: 8px 15px;
+        }
+
+        /* নেভিগেশন বার */
+        .bottom-nav { 
+            position: fixed; 
+            bottom: 0; 
+            width: 100%; 
+            background: var(--header-bg); 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 8px 0 6px; 
+            z-index: 2001;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.3);
+        }
+        @media (min-width: 769px) { 
+            .bottom-nav { 
+                width: 500px; 
+                left: 50%; 
+                transform: translateX(-50%); 
+                border-radius: 30px 30px 0 0; 
+                border-left: 1px solid #333;
+                border-right: 1px solid #333;
+            } 
+        }
+        .nav-link { 
+            color: #777; 
+            text-align: center; 
+            font-size: 10px; 
+            flex: 1; 
+            cursor: pointer; 
+            transition: all 0.2s;
+            font-weight: 500;
+            padding: 5px 0;
+            border-radius: 20px;
+        }
+        .nav-link i { display: block; margin: 0 auto 4px; font-size: 18px; }
+        .nav-link.active { 
+            color: var(--theme-color); 
+            font-weight: 700;
+            transform: translateY(-2px);
+            text-shadow: 0 2px 5px rgba(243, 156, 18, 0.3);
+        }
+
+        /* ===== ক্যাটাগরি পেজ স্টাইল ===== */
+        .category-page { display: none; padding: 15px 0 80px; max-width: 1200px; margin: auto; }
+        .category-header { 
+            font-size: 24px; 
+            font-weight: 800; 
+            margin: 15px 0 20px; 
+            color: var(--theme-color); 
+            padding-left: 15px; 
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+
+        /* --- মুভি/সিরিজ পেজের জন্য জেনার বক্স --- */
+        .genre-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            padding: 5px 15px 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .genre-item {
+            background-color: #1f1f1f;
+            color: #ffffff;
+            padding: 10px 5px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+            border: 1px solid #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .genre-item:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+            border-color: var(--theme-color);
+        }
+        
+        .genre-item.active {
+            background-color: var(--theme-color);
+            color: #000;
+            font-weight: 700;
+            border-color: #fff;
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.3);
+        }
+
+        /* ===== টিভি শো পেজ ===== */
+        .tvshows-page { display: none; padding: 15px 0 80px; max-width: 1200px; margin: auto; }
+
+        /* ===== লাইব্রেরি পেজ - ফাইনাল ফিক্স ===== */
+        .library-page { 
+            display: none; 
+            padding: 15px 0 80px; 
+            max-width: 1200px; 
+            margin: auto; 
+            width: 100%;
+        }
+
+        .filter-section {
+            margin: 15px 0 25px;
+            width: 100%;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 15px;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+            width: 100%;
+        }
+        .filter-row::-webkit-scrollbar { display: none; }
+
+        /* ফিল্টার চিপ */
+        .filter-chip {
+            padding: 8px 16px;
+            background: #1f1f1f !important;
+            color: #ffffff !important;
+            border-radius: 25px;
+            font-size: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.2s;
+            border: 1px solid #333;
+            flex-shrink: 0;
+        }
+
+        .filter-chip:hover {
+            background: #333 !important;
+            color: #fff !important;
+        }
+
+        .filter-chip.active {
+            background: #1f1f1f !important;
+            color: var(--theme-color) !important;
+            font-weight: 700;
+            border-color: var(--theme-color);
+        }
+
+        /* লাইব্রেরি রেজাল্ট গ্রিড - ফোর্সড ফিক্স */
+        #library-results {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 8px !important;
+            padding: 0 12px 20px !important;
+            width: 100% !important;
+            margin: 0 auto !important;
+            box-sizing: border-box !important;
+        }
+
+        /* ছোট মোবাইলের জন্য */
+        @media (max-width: 480px) {
+            #library-results {
+                grid-template-columns: repeat(3, 1fr) !important;
+                gap: 5px !important;
+                padding: 0 8px 15px !important;
+            }
+        }
+
+        /* ডেস্কটপের জন্য ৬ কলাম */
+        @media (min-width: 769px) {
+            #library-results {
+                grid-template-columns: repeat(6, 1fr) !important;
+                gap: 15px !important;
+                padding: 0 20px 30px !important;
+                max-width: 1200px !important;
+                margin: 0 auto !important;
+            }
+        }
+
+        /* লাইব্রেরি কার্ড সঠিক সাইজ */
+        #library-results .movie-card {
+            width: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            display: block !important;
+        }
+
+        /* পোস্টার বক্স সঠিক অনুপাত */
+        #library-results .poster-box {
+            width: 100% !important;
+            aspect-ratio: 9/13 !important;
+            border-radius: 8px !important;
+            overflow: hidden !important;
+            background: #1c1e24;
+            position: relative;
+        }
+
+        #library-results .poster-box img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            display: block !important;
+        }
+
+        #library-results .poster-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--theme-color);
+            color: #fff;
+            font-size: 6px;
+            padding: 2px 5px;
+            font-weight: 700;
+            border-bottom-left-radius: 6px;
+            z-index: 5;
+        }
+
+        #library-results .poster-overlay {
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 9px;
+            color: #fff;
+            padding: 0 6px;
+            font-weight: 500;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+            z-index: 6;
+        }
+
+        #library-results .movie-title {
+            font-size: 11px;
+            margin-top: 6px;
+            color: var(--card-text);
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.3;
+            word-break: break-word;
+            padding: 0 2px;
+        }
+
+        @media (max-width: 480px) {
+            #library-results .movie-title {
+                font-size: 9px !important;
+                margin-top: 4px !important;
+            }
+            
+            #library-results .poster-badge {
+                font-size: 5px !important;
+                padding: 1px 4px !important;
+            }
+            
+            #library-results .poster-overlay {
+                font-size: 7px !important;
+                bottom: 4px !important;
+                padding: 0 4px !important;
+            }
+        }
+
+        /* মেইন গ্রিডের স্টাইল বাতিল */
+        .library-page .movie-grid {
+            all: initial !important;
+            display: block !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        /* ===== প্রাইভেসি/ডিসক্লেইমার/অ্যাবাউট পেজ ===== */
+        .info-page {
+            display: none;
+            padding: 20px 15px 80px;
+            max-width: 800px;
+            margin: auto;
+            min-height: 70vh;
+        }
+        .info-header {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--theme-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .info-content {
+            background: var(--secondary-bg);
+            padding: 25px;
+            border-radius: 16px;
+            line-height: 1.8;
+            color: var(--card-text);
+        }
+
+        /* ===== ওয়াচলিস্ট পেজ - সেন্টার মেসেজ ===== */
+        .watchlist-page { 
+            display: none; 
+            padding: 15px 0 80px; 
+            max-width: 1200px; 
+            margin: auto; 
+            min-height: 70vh;
+        }
+        .watchlist-header { 
+            font-size: 24px; 
+            font-weight: 800; 
+            margin: 15px 0 20px; 
+            color: var(--theme-color); 
+            padding-left: 15px; 
+            letter-spacing: 1px;
+            text-transform: none;
+        }
+        .empty-watchlist {
+            text-align: center;
+            padding: 80px 20px;
+            color: #888;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .empty-watchlist span {
+            display: block;
+            font-size: 16px;
+            font-weight: 400;
+            color: #aaa;
+            margin-top: 15px;
+        }
+
+        /* ===== সার্চ পেজ - সেন্টার মেসেজ ===== */
+        .search-page { 
+            display: none; 
+            padding: 15px 0 80px; 
+            max-width: 1200px; 
+            margin: auto; 
+            min-height: 70vh;
+        }
+        .search-header { 
+            font-size: 20px; 
+            font-weight: 700; 
+            margin: 10px 0 20px; 
+            color: var(--theme-color); 
+            padding-left: 15px; 
+        }
+        .no-results {
+            text-align: center;
+            padding: 80px 20px;
+            color: #888;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .no-results span {
+            display: block;
+            font-size: 16px;
+            font-weight: 400;
+            color: #aaa;
+            margin-top: 15px;
+        }
+
+        /* ===== ফুটার ===== */
+        .footer {
+            background: #0a0a0a;
+            padding: 40px 15px 25px;
+            text-align: center;
+            margin-top: auto;
+        }
+        .footer-logo {
+            font-family: 'Audiowide', cursive;
+            font-size: 28px;
+            color: var(--theme-color);
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(243, 156, 18, 0.3);
+        }
+        .footer-logo span {
+            font-family: 'Inter', sans-serif;
+            color: #aaa;
+            font-size: 20px;
+            font-weight: 500;
+        }
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ccc;
+            font-size: 13px;
+            line-height: 1.7;
+            background: #111;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        .footer-copyright {
+            color: #888;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* ===== প্লেয়ার পেজ ===== */
+        .player-page { 
+            display: none; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: #0d0d0d; 
+            z-index: 5000; 
+            overflow-y: auto; 
+        }
+        .player-container { max-width: 800px; margin: auto; padding: 10px 15px 15px; }
+
+        .back-player { 
+            position: absolute; 
+            top: 12px; 
+            left: 12px; 
+            background: rgba(0,0,0,0.5); 
+            color: white; 
+            border: none; 
+            width: 32px; 
+            height: 32px; 
+            border-radius: 50%; 
+            font-size: 18px; 
+            cursor: pointer; 
+            z-index: 5001; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: opacity 0.3s, background 0.2s;
+            opacity: 0.7;
+        }
+        .back-player:hover {
+            background: rgba(255,255,255,0.3);
+            opacity: 1;
+        }
+        
+        .banner-area.playing ~ .back-player,
+        .banner-area.playing + .back-player {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .player-page:hover .back-player {
+            opacity: 0.7;
+            pointer-events: auto;
+        }
+
+        .banner-area { 
+            width: 100%; 
+            aspect-ratio: 16/9; 
+            background: #111; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            position: relative; 
+            border-bottom: 1px solid #1a1a1a; 
+            cursor: pointer; 
+            margin-top: 0; 
+        }
+        .banner-area iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            pointer-events: none; 
+        }
+        .center-pause { 
+            position: absolute; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%); 
+            width: 55px; 
+            height: 55px; 
+            background: rgba(255,255,255,0.15); 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            backdrop-filter: blur(4px); 
+            border: 1.5px solid rgba(255,255,255,0.3); 
+            transition: 0.3s; 
+            z-index: 10; 
+        }
+        .banner-area.playing .center-pause { opacity: 0; pointer-events: none; }
+        .banner-area.playing iframe { pointer-events: auto; }
+
+        .main-tabs { display: flex; gap: 25px; border-bottom: 1px solid #1a1a1a; padding: 12px 15px; margin-top: 5px; }
+        .main-tab { font-size: 14px; font-weight: 700; color: #777; cursor: pointer; position: relative; }
+        .main-tab.active { color: var(--main-blue); }
+        .main-tab.active::after { content: ''; position: absolute; bottom: -13px; left: 0; width: 100%; height: 2px; background: var(--main-blue); }
+        .count-badge { font-size: 10px; margin-left: 4px; color: var(--main-blue); font-weight: 800; }
+
+        .comment-section {
+            padding: 10px 15px 15px;
+            margin-top: 5px;
+        }
+        .comment-box {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 10px;
+        }
+        .comment-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--main-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-weight: 700;
+            font-size: 12px;
+        }
+        .comment-content {
+            flex: 1;
+        }
+        .comment-name {
+            font-weight: 600;
+            font-size: 11px;
+            color: #fff;
+        }
+        .comment-time {
+            font-size: 9px;
+            color: #888;
+            margin-left: 6px;
+        }
+        .comment-text {
+            font-size: 11px;
+            color: #ccc;
+            margin-top: 3px;
+        }
+
+        .info-container { display: flex; gap: 15px; margin: 10px 15px 5px; align-items: flex-start; position: relative; }
+        .poster-img { width: 90px; height: 135px; border-radius: 10px; object-fit: cover; border: 1px solid #222; }
+        .meta-details { flex: 1; }
+        .meta-details h1 { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+        .meta-stats { 
+            display: flex; 
+            align-items: center; 
+            font-size: 12px; 
+            color: #ccc; 
+            margin-bottom: 6px; 
+            font-weight: 400;
+        }
+        .meta-stats i {
+            color: var(--star-yellow);
+            margin-right: 3px;
+            font-size: 11px;
+        }
+        .big-sep { height: 12px; width: 1px; background-color: #444; margin: 0 6px; }
+        
+        .genre-row { 
+            display: flex; 
+            gap: 4px; 
+            margin: 6px 0; 
+            flex-wrap: wrap;
+            max-height: 24px;
+            overflow: hidden;
+        }
+        .genre-badge { 
+            padding: 2px 6px; 
+            border-radius: 4px; 
+            font-size: 8px; 
+            font-weight: 500; 
+            text-transform: uppercase; 
+            letter-spacing: 0.3px;
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            white-space: nowrap;
+        }
+        .genre-badge.action { background: #f39c1222; color: #f39c12; border: 1px solid #f39c1240; }
+        .genre-badge.romance { background: #e91e6322; color: #e91e63; border: 1px solid #e91e6340; }
+        .genre-badge.thriller { background: #9b59b622; color: #9b59b6; border: 1px solid #9b59b640; }
+        .genre-badge.comedy { background: #f1c40f22; color: #f1c40f; border: 1px solid #f1c40f40; }
+        .genre-badge.drama { background: #3498db22; color: #3498db; border: 1px solid #3498db40; }
+        .genre-badge.horror { background: #e74c3c22; color: #e74c3c; border: 1px solid #e74c3c40; }
+        .genre-badge.mystery { background: #2c3e5022; color: #95a5a6; border: 1px solid #95a5a640; }
+        .genre-badge.crime { background: #7f8c8d22; color: #7f8c8d; border: 1px solid #7f8c8d40; }
+        .genre-badge.adventure { background: #27ae6022; color: #27ae60; border: 1px solid #27ae6040; }
+        .genre-badge.fantasy { background: #8e44ad22; color: #8e44ad; border: 1px solid #8e44ad40; }
+        .genre-badge.scifi { background: #2980b922; color: #2980b9; border: 1px solid #2980b940; }
+        .genre-badge.family { background: #e67e2222; color: #e67e22; border: 1px solid #e67e2240; }
+        .genre-badge.emotional { background: #c0392b22; color: #c0392b; border: 1px solid #c0392b40; }
+        .genre-badge.suspense { background: #34495e22; color: #34495e; border: 1px solid #34495e40; }
+        .genre-badge.biography { background: #16a08522; color: #16a085; border: 1px solid #16a08540; }
+        .genre-badge.historical { background: #d3540022; color: #d35400; border: 1px solid #d3540040; }
+        .genre-badge.war { background: #7d3c9822; color: #7d3c98; border: 1px solid #7d3c9840; }
+        .genre-badge.school { background: #2ecc7122; color: #2ecc71; border: 1px solid #2ecc7140; }
+        .genre-badge.revenge { background: #c0392b22; color: #c0392b; border: 1px solid #c0392b40; }
+        .genre-badge.survival { background: #e67e2222; color: #e67e22; border: 1px solid #e67e2240; }
+
+        .meta-box-row { display: flex; gap: 8px; margin: 6px 0; flex-wrap: wrap; }
+        .meta-box { background: #1a1a1a; border: 1px solid #333; padding: 2px 6px; border-radius: 4px; font-size: 9px; font-weight: 600; color: #ccc; display: flex; align-items: center; gap: 4px; }
+        .meta-box i { color: var(--main-blue); font-size: 10px; }
+        .dev-line { font-size: 11px; color: #ccc; margin: 4px 0; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+        .blue-verify { width: 14px; height: 14px; fill: var(--main-blue); }
+
+        .rate-box { 
+            display: flex; 
+            align-items: center; 
+            cursor: pointer; 
+            margin-top: 4px; 
+        }
+        .rate-box i { 
+            color: var(--star-yellow); 
+            font-size: 16px; 
+            margin-right: 4px; 
+        }
+        .rate-text { 
+            color: #aaa; 
+            font-size: 12px; 
+            font-weight: 400; 
+        }
+
+        .action-row { 
+            display: grid; 
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 8px; 
+            margin: 5px 15px 10px; 
+            text-align: center; 
+            border-top: 1px solid #1a1a1a; 
+            padding-top: 12px; 
+        }
+        .act-unit { 
+            color: #888; 
+            cursor: pointer; 
+            font-size: 8px; 
+            font-weight: 600; 
+        }
+        .circle-icon { 
+            width: 30px; 
+            height: 30px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            background: #181818; 
+            border: 1px solid #222; 
+            border-radius: 50%; 
+            color: #fff; 
+            font-size: 13px; 
+            margin: 0 auto 4px; 
+            transition: 0.3s; 
+        }
+        .act-unit.added { color: var(--add-green) !important; }
+        .act-unit.added .circle-icon { border-color: var(--add-green); color: var(--add-green); }
+        .act-unit.removed { color: #888; }
+        .act-unit.favorited { color: #e91e63 !important; }
+        .act-unit.favorited .circle-icon { border-color: #e91e63; color: #e91e63; }
+
+        .share-stack { 
+            position: relative; 
+            width: 60px; 
+            height: 28px; 
+            margin: 0 auto; 
+        }
+        .s-icon { 
+            position: absolute; 
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            color: #fff; 
+            font-size: 9px; 
+        }
+        .tg-c { background: #0088cc; animation: move1 3s infinite; }
+        .wa-c { background: #25D366; animation: move2 3s infinite; left: 10px; }
+        .fb-c { background: #1877f2; animation: move3 3s infinite; left: 20px; }
+        @keyframes move1 { 0%, 100% { left: 0; } 50% { left: 20px; } }
+        @keyframes move2 { 0%, 100% { left: 10px; } 50% { left: 30px; } }
+        @keyframes move3 { 0%, 100% { left: 20px; } 50% { left: 0px; } }
+
+        .sub-tabs { 
+            display: flex; 
+            gap: 15px; 
+            margin: 5px 15px 0; 
+            border-bottom: 1px solid #1a1a1a; 
+            padding-bottom: 8px; 
+            align-items: center; 
+            flex-wrap: wrap; 
+        }
+        .sub-tab { 
+            font-size: 12px; 
+            font-weight: 700; 
+            color: #666; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 5px; 
+        }
+        .sub-tab.active { color: var(--main-blue); }
+
+        .ep-scroll { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px 15px; }
+        .ep-scroll::-webkit-scrollbar { display: none; }
+        .ep-box { 
+            min-width: 38px; 
+            height: 36px; 
+            background: #1a1a1a; 
+            border: 1px solid #222; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            border-radius: 6px; 
+            font-size: 11px; 
+            font-weight: 700; 
+            flex-shrink: 0; 
+            color: #888; 
+            cursor: pointer; 
+            transition: all 0.2s; 
+        }
+        .ep-box.active { border-color: var(--main-blue); color: var(--main-blue); }
+        
+        .ep-box.playing {
+            border-color: var(--main-blue);
+            box-shadow: 0 0 8px var(--main-blue);
+        }
+        .wave-anim { display: flex; align-items: flex-end; gap: 2px; height: 10px; }
+        .wave-bar { width: 2px; background: var(--main-blue); animation: wave-growth 0.8s infinite ease-in-out; }
+        .wave-bar:nth-child(2) { animation-delay: 0.2s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes wave-growth { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+
+        .srv-list { 
+            display: flex; 
+            gap: 6px; 
+            padding: 10px 15px; 
+            overflow-x: auto; 
+        }
+        .srv-list::-webkit-scrollbar { display: none; }
+        .srv-btn { 
+            min-width: 80px; 
+            height: 32px; 
+            border-radius: 6px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 10px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            border: none; 
+        }
+        .srv-btn.active { background: var(--main-blue); color: #000; }
+        .srv-btn.inactive { background: #1a1a1a; color: #888; border: 1px solid #222; }
+
+        /* ===== রিলেটেড পোস্ট ===== */
+        .related-section { 
+            padding: 5px 15px 10px; 
+            margin-top: 5px; 
+            border-top: 1px solid #1a1a1a; 
+        }
+        .section-title { 
+            font-size: 14px; 
+            font-weight: 700; 
+            margin-bottom: 10px; 
+            color: var(--main-blue); 
+        }
+        .post-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 8px; 
+        }
+        .post-card { 
+            background: #1a1a1a; 
+            border-radius: 8px; 
+            overflow: hidden; 
+            border: 1px solid #1a1a1a; 
+            position: relative; 
+            text-decoration: none; 
+            display: block; 
+            color: inherit; 
+            cursor: pointer; 
+            transition: transform 0.2s;
+        }
+        .post-card:hover {
+            transform: scale(1.02);
+        }
+        .post-thumb { 
+            width: 100%; 
+            aspect-ratio: 2/3; 
+            object-fit: cover; 
+        }
+        .post-badge { 
+            position: absolute; 
+            top: 4px; 
+            right: 4px; 
+            background: var(--main-blue); 
+            color: #000; 
+            font-size: 6px; 
+            font-weight: 800; 
+            padding: 2px 4px; 
+            border-radius: 3px; 
+            z-index: 2; 
+        }
+        .post-title { 
+            padding: 4px; 
+            font-size: 9px; 
+            font-weight: 600; 
+            text-align: center; 
+            color: #bbb; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+        }
+
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 6000; display: none; }
+        .bottom-sheet { position: fixed; bottom: -100%; left: 0; width: 100%; background: #1a1a1a; border-radius: 20px 20px 0 0; z-index: 6001; transition: 0.4s; padding: 20px; color: #fff; max-height: 70vh; overflow-y: auto; }
+        .sheet-active { bottom: 0; }
+
+        /* ===== থিম মডাল ===== */
+        .modal { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: rgba(0,0,0,0.9); 
+            display: none; 
+            justify-content: center; 
+            align-items: center; 
+            z-index: 7000; 
+            padding: 20px;
+        }
+        .modal-content {
+            background: var(--secondary-bg);
+            width: 100%;
+            max-width: 450px;
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .theme-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .theme-btn {
+            flex: 1;
+            padding: 15px;
+            border-radius: 16px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .theme-btn.dark {
+            background: #222;
+            color: #fff;
+        }
+        .theme-btn.light {
+            background: #eee;
+            color: #333;
+        }
+        .theme-btn:hover {
+            transform: scale(1.02);
+        }
+        .color-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            text-align: center;
+            margin: 20px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .color-box {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        .color-box:hover {
+            transform: scale(1.1);
+        }
+        .close-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--theme-color);
+            color: #000;
+            border: none;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+        .close-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* লগইন মডাল */
+        .login-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 8000;
+            padding: 15px;
+        }
+        .login-container {
+            background: var(--secondary-bg);
+            width: 100%;
+            max-width: 350px;
+            padding: 25px;
+            border-radius: 16px;
+            margin: auto;
+        }
+        @media (min-width: 769px) {
+            .login-container {
+                max-width: 400px;
+                padding: 30px;
+            }
+        }
+        .login-container h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--theme-color);
+            font-size: 20px;
+        }
+        .login-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+        }
+        .login-input:focus {
+            border-color: var(--theme-color);
+            outline: none;
+        }
+        .login-submit {
+            width: 100%;
+            padding: 12px;
+            background: var(--theme-color);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .login-cancel {
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* কনফার্মেশন পপআপ */
+        .confirm-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9000;
+            padding: 15px;
+        }
+        .confirm-container {
+            background: var(--secondary-bg);
+            width: 100%;
+            max-width: 350px;
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+        }
+        .confirm-container h3 {
+            margin-bottom: 15px;
+            color: var(--theme-color);
+        }
+        .confirm-container p {
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        .confirm-buttons {
+            display: flex;
+            gap: 10px;
+        }
+        .confirm-yes {
+            flex: 1;
+            padding: 12px;
+            background: var(--theme-color);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .confirm-no {
+            flex: 1;
+            padding: 12px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* রেসপনসিভ ফিক্স */
+        @media (max-width: 480px) {
+            .genre-container {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 5px;
+            }
+            .genre-item {
+                font-size: 11px;
+                padding: 8px 2px;
+            }
+            .logo { font-size: 24px; }
+            .logo span { font-size: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ওয়েলকাম স্প্ল্যাশ -->
+    <div class="splash-screen" id="splash">
+        <div class="splash-logo">
+            DRAMA<span>play</span>
+        </div>
+    </div>
+
+    <!-- সাইডবার ওভারলে -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    
+    <!-- সাইডবার (হাফ স্ক্রিন) -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-account">
+            <div class="account-avatar">
+                <i class="fa-regular fa-user"></i>
+            </div>
+            <div class="account-name">Guest User</div>
+            <div class="account-email">Sign in to access all features</div>
+            <button class="login-btn" onclick="showLoginModal()">Sign In</button>
+        </div>
+        
+        <div class="sidebar-menu">
+            <div class="menu-item" onclick="showHome(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-house-chimney"></i>
+                <span>Home</span>
+            </div>
+            <div class="menu-item" onclick="showMoviePage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-film"></i>
+                <span>Movies</span>
+            </div>
+            <div class="menu-item" onclick="showSeriesPage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-tv"></i>
+                <span>Series</span>
+            </div>
+            <div class="menu-item" onclick="showTVShowsPage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-video"></i>
+                <span>TV Shows</span>
+            </div>
+            <div class="menu-item" onclick="showLibraryPage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Library</span>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-item" onclick="showPrivacyPage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Privacy Policy</span>
+            </div>
+            <div class="menu-item" onclick="showDisclaimerPage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-scale-balanced"></i>
+                <span>Disclaimer</span>
+            </div>
+            <div class="menu-item" onclick="showAboutPage(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>About Us</span>
+            </div>
+            
+            <div class="menu-divider"></div>
+            
+            <div class="menu-item" onclick="openThemeModal(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-palette"></i>
+                <span>Theme</span>
+            </div>
+            <div class="menu-item" onclick="confirmClearCache(); closeSidebar(); setActiveMenuItem(this)">
+                <i class="fa-solid fa-trash-can"></i>
+                <span>Clear Cache</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- হেডার -->
+    <header class="top-header" id="mainHeader">
+        <div class="logo" onclick="showHome()">DRAMA<span>play</span></div>
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search dramas..." autocomplete="off">
+                <i data-lucide="search" size="16" style="color:#888;"></i>
+            </div>
+        </div>
+        <div style="cursor:pointer;" onclick="showWatchlistPage()">
+            <i data-lucide="bookmark" size="20" style="color:var(--text-color);"></i>
+        </div>
+    </header>
+
+    <!-- হোম ভিউ -->
+    <div id="home-view">
+        <div class="slider-section">
+            <div class="slider-wrapper" id="sw"></div>
+        </div>
+        
+        <div id="home-sections"></div>
+    </div>
+
+    <!-- মুভি ক্যাটাগরি পেজ -->
+    <div id="movie-page" class="category-page">
+        <div class="category-header">Movies</div>
+        <div class="genre-container" id="movie-genre-container"></div>
+        <div id="movie-sections"></div>
+    </div>
+
+    <!-- সিরিজ ক্যাটাগরি পেজ -->
+    <div id="series-page" class="category-page">
+        <div class="category-header">Series</div>
+        <div class="genre-container" id="series-genre-container"></div>
+        <div id="series-sections"></div>
+    </div>
+
+    <!-- টিভি শো পেজ -->
+    <div id="tvshows-page" class="tvshows-page">
+        <div class="category-header">TV Shows</div>
+        <div id="tvshows-grid" class="movie-grid"></div>
+    </div>
+
+    <!-- লাইব্রেরি পেজ - ফাইনাল ফিক্স -->
+    <div id="library-page" class="library-page">
+        <div class="category-header">Library</div>
+        
+        <div class="filter-section">
+            <!-- সর্ট অপশন -->
+            <div class="filter-row" id="sort-filter"></div>
+            
+            <!-- কান্ট্রি ফিল্টার -->
+            <div class="filter-row" id="country-filter"></div>
+            
+            <!-- জেনার ফিল্টার -->
+            <div class="filter-row" id="genre-filter"></div>
+            
+            <!-- ইয়ার ফিল্টার -->
+            <div class="filter-row" id="year-filter"></div>
+        </div>
+        
+        <div id="library-results" class="movie-grid"></div>
+    </div>
+
+    <!-- সার্চ রেজাল্ট পেজ -->
+    <div id="search-page" class="search-page">
+        <div class="search-header" id="search-query"></div>
+        <div id="search-results" class="movie-grid"></div>
+    </div>
+
+    <!-- ওয়াচলিস্ট পেজ - সেন্টার মেসেজ -->
+    <div id="watchlist-page" class="watchlist-page">
+        <div class="watchlist-header">My Watchlist</div>
+        <div id="watchlist-grid" class="movie-grid"></div>
+    </div>
+
+    <!-- প্রাইভেসি পলিসি পেজ -->
+    <div id="privacy-page" class="info-page">
+        <div class="info-header">Privacy Policy</div>
+        <div class="info-content">
+            <p>Last updated: February 26, 2026</p>
+            <p>We collect information you provide directly to us, such as when you create an account, add items to your watchlist, or contact us for support.</p>
+            <p>We use cookies and similar technologies to track activity on our service.</p>
+        </div>
+    </div>
+
+    <!-- ডিসক্লেইমার পেজ -->
+    <div id="disclaimer-page" class="info-page">
+        <div class="info-header">Disclaimer</div>
+        <div class="info-content">
+            <p>All video content displayed on this site is embedded from third-party sources. We do not host any video content on our servers.</p>
+            <p>This site may contain copyrighted material for entertainment purposes only.</p>
+        </div>
+    </div>
+
+    <!-- অ্যাবাউট ইউএস পেজ -->
+    <div id="about-page" class="info-page">
+        <div class="info-header">About Us</div>
+        <div class="info-content">
+            <p>DRAMA PLAY is your ultimate destination for streaming the latest and greatest dramas from around the world.</p>
+            <p>Created by a team of passionate drama enthusiasts.</p>
+        </div>
+    </div>
+
+    <!-- প্লেয়ার পেজ -->
+    <div id="player-page" class="player-page">
+        <button class="back-player" onclick="closePlayer()">❮</button>
+        <div class="player-container" id="player-container"></div>
+    </div>
+
+    <!-- নেভিগেশন বার -->
+    <div class="bottom-nav">
+        <div class="nav-link active" id="nav-home" onclick="showHome()"><i data-lucide="home"></i><div>Home</div></div>
+        <div class="nav-link" id="nav-movie" onclick="showMoviePage()"><i data-lucide="clapperboard"></i><div>Movies</div></div>
+        <div class="nav-link" id="nav-menu" onclick="openSidebar()"><i data-lucide="menu"></i><div>Menu</div></div>
+        <div class="nav-link" id="nav-series" onclick="showSeriesPage()"><i data-lucide="monitor-play"></i><div>Series</div></div>
+        <div class="nav-link" id="nav-library" onclick="showLibraryPage()"><i data-lucide="layers"></i><div>Library</div></div>
+    </div>
+
+    <!-- থিম মডাল -->
+    <div class="modal" id="themeModal" onclick="if(event.target===this) this.style.display='none'">
+        <div class="modal-content">
+            <div class="theme-buttons">
+                <button class="theme-btn dark" onclick="setMode('dark')"><i data-lucide="moon" size="18"></i> Dark</button>
+                <button class="theme-btn light" onclick="setMode('light')"><i data-lucide="sun" size="18"></i> Light</button>
+            </div>
+            
+            <div class="color-title">Solid Colors</div>
+            <div class="color-grid" id="solids"></div>
+            
+            <div class="color-title">Gradient Colors</div>
+            <div class="color-grid" id="grads"></div>
+            
+            <button class="close-btn" onclick="document.getElementById('themeModal').style.display='none'">CLOSE</button>
+        </div>
+    </div>
+
+    <!-- লগইন মডাল -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-container">
+            <h3>Sign In</h3>
+            <input type="email" class="login-input" placeholder="Gmail" id="loginEmail">
+            <input type="text" class="login-input" placeholder="Display Name" id="loginName">
+            <input type="password" class="login-input" placeholder="Password" id="loginPassword">
+            <button class="login-submit" onclick="login()">Sign In</button>
+            <button class="login-cancel" onclick="closeLoginModal()">Cancel</button>
+        </div>
+    </div>
+
+    <!-- কনফার্মেশন পপআপ -->
+    <div class="confirm-modal" id="confirmModal">
+        <div class="confirm-container">
+            <h3>Clear Cache?</h3>
+            <p>This will remove your watchlist and theme settings.</p>
+            <div class="confirm-buttons">
+                <button class="confirm-yes" onclick="clearCache()">Yes, Clear</button>
+                <button class="confirm-no" onclick="document.getElementById('confirmModal').style.display='none'">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Sheets for Player -->
+    <div class="overlay" id="sheet-overlay" onclick="closeAllSheets()"></div>
+    <div class="bottom-sheet" id="story-sheet">
+        <h3 style="margin-bottom:12px;">Story Line</h3>
+        <p style="color:#bbb; font-size:12px;" id="story-text"></p>
+    </div>
+    <div class="bottom-sheet" id="ep-sheet">
+        <h3 style="margin-bottom:12px;">All Episodes</h3>
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:8px;" id="full-grid"></div>
+    </div>
+
+    <!-- ফুটার -->
+    <footer class="footer">
+        <div class="footer-logo">DRAMA<span>play</span></div>
+        <div class="footer-content">
+            DramaPlay is your ultimate destination for watching the latest movies, dramas, and TV shows from around the world. We bring you a wide collection of content including action, romance, thriller, comedy, and more — all in one place.<br><br>
+            Our goal is to provide a smooth and enjoyable streaming experience with regularly updated content, high-quality videos, and easy navigation. Whether you love Korean dramas, Hollywood movies, or regional content, DramaPlay has something for everyone.<br><br>
+            We are committed to keeping our platform user-friendly and accessible, so you can explore, search, and enjoy your favorite content anytime, anywhere. Thank you.
+        </div>
+        <div class="footer-copyright">
+            © 2026 DRAMA PLAY. All rights reserved. Developed by AJGM 
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // ========== স্প্ল্যাশ স্ক্রীন হাইড ==========
+        setTimeout(() => {
+            document.getElementById('splash').style.display = 'none';
+        }, 3000);
+
+        // ========== হেডার স্ক্রোল কন্ট্রোল ==========
+        let lastScrollTop = 0;
+        let headerTimer;
+        const header = document.getElementById('mainHeader');
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            clearTimeout(headerTimer);
+            
+            if (scrollTop > lastScrollTop && scrollTop > 60) {
+                header.classList.remove('visible');
+            } else {
+                header.classList.add('visible');
+                
+                headerTimer = setTimeout(() => {
+                    if (window.pageYOffset > 60) {
+                        header.classList.remove('visible');
+                    }
+                }, 5000);
+            }
+            
+            lastScrollTop = scrollTop;
+        });
+
+        function setActiveMenuItem(element) {
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // ========== অ্যালাউড জেনার লিস্ট ==========
+        const ALLOWED_GENRES = [
+            "Action", "Romance", "Thriller", "Comedy", "Drama", "Horror", "Mystery", "Crime", 
+            "Adventure", "Fantasy", "Sci-Fi", "Family", "Emotional", "Suspense", "Biography", 
+            "Historical", "War", "School/College", "Revenge", "Survival"
+        ];
+
+        const genreColors = {
+            "Action": "action", "Romance": "romance", "Thriller": "thriller", "Comedy": "comedy",
+            "Drama": "drama", "Horror": "horror", "Mystery": "mystery", "Crime": "crime",
+            "Adventure": "adventure", "Fantasy": "fantasy", "Sci-Fi": "scifi", "Family": "family",
+            "Emotional": "emotional", "Suspense": "suspense", "Biography": "biography",
+            "Historical": "historical", "War": "war", "School/College": "school",
+            "Revenge": "revenge", "Survival": "survival"
+        };
+
+        // ========== লাইব্রেরি ফাংশন ==========
+        const sortOptions = [
+            "Top Rated", "Newest", "Oldest", "Upcoming", "Trending"
+        ];
+
+        const countries = [
+            "All Regions", "Australia", "Bangladesh", "Canada", "China", 
+            "France", "India", "Indonesia", "Japan", "Malaysia", 
+            "Pakistan", "Philippines", "South Korea", "Spain", "Taiwan", 
+            "Thailand", "Turkey", "UK", "USA", "Vietnam"
+        ];
+
+        const libraryGenres = [
+            "All Genres", "Action", "Adventure", "Comedy", "Crime", 
+            "Documentary", "Drama", "Emotional", "Family", "Fantasy", 
+            "History", "Horror", "Mystery", "Romance", "Revenge", 
+            "School/College", "Sci-Fi", "Suspense", "Thriller"
+        ];
+
+        const years = [
+            "All Time Periods", "2026", "2025", "2024", "2023", "2022", "2021", "2020",
+            "2019", "2018", "2017", "2016", "2015", "2014", "2013", "2012", "2011", "2010",
+            "2009", "2008", "2007", "2006", "2005", "2004", "2003", "2002", "2001", "2000"
+        ];
+
+        // ========== ওয়াচলিস্ট ==========
+        let watchlist = JSON.parse(localStorage.getItem('watchlist')) || [];
+        
+        function updateWatchlistCount() {
+            const countEl = document.getElementById('watchlist-count');
+            if(countEl) countEl.innerText = `Watchlist (${watchlist.length})`;
+        }
+        
+        function toggleWatchlist(item) {
+            const index = watchlist.findIndex(w => w.id === item.id);
+            if(index === -1) {
+                watchlist.push(item);
+                localStorage.setItem('watchlist', JSON.stringify(watchlist));
+                updateWatchlistCount();
+                return true;
+            } else {
+                watchlist.splice(index, 1);
+                localStorage.setItem('watchlist', JSON.stringify(watchlist));
+                updateWatchlistCount();
+                return false;
+            }
+        }
+        
+        function showWatchlistPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('watchlist-page').style.display = 'block';
+            renderWatchlist();
+            updateNavActive('');
+        }
+        
+        function renderWatchlist() {
+            const grid = document.getElementById('watchlist-grid');
+            if(watchlist.length === 0) {
+                grid.innerHTML = '<div class="empty-watchlist">Your watchlist is empty<span>Start adding your favorite dramas now 🍿</span></div>';
+                return;
+            }
+            grid.innerHTML = '';
+            watchlist.forEach(item => {
+                grid.innerHTML += createCard(item);
+            });
+            lucide.createIcons();
+        }
+        
+        updateWatchlistCount();
+
+        // ========== গ্লোবাল ভেরিয়েবল ==========
+        const homeSectionsList = [
+            "Trending Now 🔥", 
+            "New Releases 🆕", 
+            "Korean Hits 🇰🇷", 
+            "Romance Stories 💕",
+            "Action 💥", 
+            "Fantasy ✨", 
+            "Comedy 😂", 
+            "Completed Series"
+        ];
+        
+        const movieSeriesGenres = [
+            "Action", "Thriller", "Romance", "Horror", "War",
+            "Crime", "Mystery", "Comedy", "Sci-Fi", "History"
+        ];
+        
+        const allContent = [
+            { id: 1, title: "Hidden Love", year: 2023, country: "China", rating: 9.2, episodes: 25, type: "Series", genres: ["Romance", "Comedy", "School/College"], audio: 3, cc: 4,
+              poster: "https://picsum.photos/seed/hidden/600/900", banner: "https://picsum.photos/seed/hiddenb/1200/400",
+              description: "A heartwarming story of a girl's secret crush that spans years.",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: 12500 },
+            { id: 2, title: "The Untamed", year: 2019, country: "China", rating: 9.5, episodes: 50, type: "Series", genres: ["Action", "Fantasy", "Adventure"], audio: 5, cc: 7,
+              poster: "https://picsum.photos/seed/untamed/600/900", banner: "https://picsum.photos/seed/untamedb/1200/400",
+              description: "Two cultivators uncover a conspiracy while solving mysterious cases.",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: 10800 },
+            { id: 3, title: "Crash Landing on You", year: 2019, country: "Korea", rating: 9.4, episodes: 16, type: "Series", genres: ["Romance", "Comedy", "Drama"], audio: 4, cc: 5,
+              poster: "https://picsum.photos/seed/cloy/600/900", banner: "https://picsum.photos/seed/cloyb/1200/400",
+              description: "A South Korean heiress accidentally paraglides into North Korea.",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: 15200 },
+            { id: 4, title: "Train to Busan", year: 2016, country: "Korea", rating: 8.8, type: "Movie", genres: ["Horror", "Thriller", "Survival"], audio: 6, cc: 8,
+              poster: "https://picsum.photos/seed/busan/600/900", banner: "https://picsum.photos/seed/busanb/1200/400",
+              description: "A zombie outbreak on a train to Busan.",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: 9800 },
+            { id: 5, title: "Squid Game", year: 2021, country: "Korea", rating: 8.7, episodes: 9, type: "Series", genres: ["Thriller", "Drama", "Survival"], audio: 3, cc: 4,
+              poster: "https://picsum.photos/seed/squid/600/900", banner: "https://picsum.photos/seed/squidb/1200/400",
+              description: "Hundreds of cash-strapped players accept a deadly invitation.",
+              videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: 20500 }
+        ];
+
+        const sliderItems = [];
+        for (let i = 1; i <= 12; i++) {
+            sliderItems.push({
+                id: 100 + i,
+                title: `Featured Drama ${i}`,
+                type: i % 2 === 0 ? "Series" : "Movie",
+                banner: `https://picsum.photos/seed/slider${i}/1200/400`
+            });
+        }
+
+        let currentItem = allContent[0];
+        let activeEp = 1;
+        let currentFilters = { 
+            sort: 'Top Rated',
+            country: 'All Regions', 
+            genre: 'All Genres', 
+            year: 'All Time Periods' 
+        };
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+        function createCard(item) {
+            return `
+                <div class="movie-card" onclick="openPlayer(${item.id})">
+                    <div class="poster-box">
+                        <div class="poster-badge">${item.type}</div>
+                        <img src="${item.poster}" loading="lazy" alt="${item.title}">
+                        <div class="poster-overlay">
+                            <span>${item.year}</span>
+                            <div class="rating-bg">
+                                <i data-lucide="star" style="color:var(--theme-color); width:10px; height:10px;"></i>
+                                <span>${item.rating}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="font-size:11px; margin-top:8px; color:var(--card-text); text-align:center; font-weight:500;">
+                        ${item.title}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderHome() {
+            let sliderHtml = "";
+            sliderItems.forEach(item => {
+                sliderHtml += `
+                    <div class="slide" onclick="openPlayer(${item.id})">
+                        <div class="slider-title">${item.title}</div>
+                        <div class="s-badge">${item.type}</div>
+                        <img src="${item.banner}" alt="${item.title}">
+                    </div>
+                `;
+            });
+            document.getElementById('sw').innerHTML = sliderHtml;
+            
+            const hs = document.getElementById('home-sections');
+            hs.innerHTML = "";
+            
+            homeSectionsList.forEach(section => {
+                let cards = "";
+                let items = [];
+                
+                if (section === "Trending Now 🔥") {
+                    items = [...allContent].sort((a, b) => b.views - a.views).slice(0, 12);
+                } else if (section === "New Releases 🆕") {
+                    items = allContent.filter(item => item.year > 2022).slice(0, 12);
+                } else if (section === "Korean Hits 🇰🇷") {
+                    items = allContent.filter(item => item.country === "Korea").slice(0, 12);
+                } else if (section === "Romance Stories 💕") {
+                    items = allContent.filter(item => item.genres.includes("Romance")).slice(0, 12);
+                } else if (section === "Action 💥") {
+                    items = allContent.filter(item => item.genres.includes("Action")).slice(0, 12);
+                } else if (section === "Fantasy ✨") {
+                    items = allContent.filter(item => item.genres.includes("Fantasy")).slice(0, 12);
+                } else if (section === "Comedy 😂") {
+                    items = allContent.filter(item => item.genres.includes("Comedy")).slice(0, 12);
+                } else if (section === "Completed Series") {
+                    items = allContent.filter(item => item.type === "Series" && item.episodes).slice(0, 12);
+                } else {
+                    items = allContent.slice(0, 12);
+                }
+                
+                if(items.length === 0) {
+                    for(let i = 0; i < 6; i++) {
+                        cards += createCard({
+                            id: 100 + i,
+                            title: `${section} ${i+1}`,
+                            year: 2024,
+                            rating: 8.5,
+                            type: "Drama",
+                            poster: `https://picsum.photos/seed/${section}${i}/600/900`
+                        });
+                    }
+                } else {
+                    items.forEach(item => {
+                        cards += createCard(item);
+                    });
+                }
+                
+                hs.innerHTML += `<div class="section-header">${section}</div><div class="movie-grid">${cards}</div>`;
+            });
+            
+            lucide.createIcons();
+        }
+
+        function showMoviePage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('movie-page').style.display = 'block';
+            renderMoviePage();
+            updateNavActive('nav-movie');
+        }
+
+        function renderMoviePage() {
+            const movieGenres = document.getElementById('movie-genre-container');
+            movieGenres.innerHTML = '';
+            
+            movieSeriesGenres.forEach(genre => {
+                const genreDiv = document.createElement('div');
+                genreDiv.className = 'genre-item';
+                genreDiv.textContent = genre;
+                genreDiv.onclick = function() { filterMovieGenre(genre, this); };
+                movieGenres.appendChild(genreDiv);
+            });
+            
+            showAllMovieSections();
+        }
+
+        function showAllMovieSections() {
+            const ms = document.getElementById('movie-sections');
+            ms.innerHTML = "";
+            
+            const movies = allContent.filter(item => item.type === 'Movie');
+            
+            movieSeriesGenres.forEach(genre => {
+                const genreMovies = movies.filter(m => m.genres.includes(genre));
+                let cards = "";
+                
+                if (genreMovies.length > 0) {
+                    genreMovies.slice(0, 12).forEach(item => {
+                        cards += createCard(item);
+                    });
+                } else {
+                    for(let i = 0; i < 6; i++) {
+                        cards += createCard({
+                            id: 100 + i,
+                            title: `${genre} Movie ${i+1}`,
+                            year: 2024,
+                            rating: 8.5,
+                            type: "Movie",
+                            poster: `https://picsum.photos/seed/${genre}${i}/600/900`
+                        });
+                    }
+                }
+                ms.innerHTML += `<div class="section-header">${genre} Movie</div><div class="movie-grid">${cards}</div>`;
+            });
+            lucide.createIcons();
+        }
+
+        function filterMovieGenre(genre, element) {
+            document.querySelectorAll('#movie-page .genre-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            scrollToTop();
+            
+            const ms = document.getElementById('movie-sections');
+            ms.innerHTML = "";
+            
+            const movies = allContent.filter(item => item.type === 'Movie' && item.genres.includes(genre));
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'section-header';
+            headerDiv.textContent = `${genre} Movie`;
+            ms.appendChild(headerDiv);
+            
+            const gridDiv = document.createElement('div');
+            gridDiv.className = 'movie-grid';
+            
+            if(movies.length > 0) {
+                movies.slice(0, 12).forEach(item => {
+                    gridDiv.innerHTML += createCard(item);
+                });
+            } else {
+                for(let i = 0; i < 12; i++) {
+                    gridDiv.innerHTML += createCard({
+                        id: 100 + i,
+                        title: `${genre} Movie ${i+1}`,
+                        year: 2024,
+                        rating: 8.5,
+                        type: "Movie",
+                        poster: `https://picsum.photos/seed/${genre}${i}/600/900`
+                    });
+                }
+            }
+            
+            ms.appendChild(gridDiv);
+            lucide.createIcons();
+        }
+
+        function showSeriesPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('series-page').style.display = 'block';
+            renderSeriesPage();
+            updateNavActive('nav-series');
+        }
+
+        function renderSeriesPage() {
+            const seriesGenres = document.getElementById('series-genre-container');
+            seriesGenres.innerHTML = '';
+            
+            movieSeriesGenres.forEach(genre => {
+                const genreDiv = document.createElement('div');
+                genreDiv.className = 'genre-item';
+                genreDiv.textContent = genre;
+                genreDiv.onclick = function() { filterSeriesGenre(genre, this); };
+                seriesGenres.appendChild(genreDiv);
+            });
+            
+            showAllSeriesSections();
+        }
+
+        function showAllSeriesSections() {
+            const ss = document.getElementById('series-sections');
+            ss.innerHTML = "";
+            
+            const series = allContent.filter(item => item.type === 'Series');
+            
+            movieSeriesGenres.forEach(genre => {
+                const genreSeries = series.filter(s => s.genres.includes(genre));
+                let cards = "";
+                
+                if (genreSeries.length > 0) {
+                    genreSeries.slice(0, 12).forEach(item => {
+                        cards += createCard(item);
+                    });
+                } else {
+                    for(let i = 0; i < 6; i++) {
+                        cards += createCard({
+                            id: 200 + i,
+                            title: `${genre} Series ${i+1}`,
+                            year: 2024,
+                            rating: 8.5,
+                            type: "Series",
+                            poster: `https://picsum.photos/seed/${genre}s${i}/600/900`
+                        });
+                    }
+                }
+                ss.innerHTML += `<div class="section-header">${genre} Series</div><div class="movie-grid">${cards}</div>`;
+            });
+            lucide.createIcons();
+        }
+
+        function filterSeriesGenre(genre, element) {
+            document.querySelectorAll('#series-page .genre-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            scrollToTop();
+            
+            const ss = document.getElementById('series-sections');
+            ss.innerHTML = "";
+            
+            const series = allContent.filter(item => item.type === 'Series' && item.genres.includes(genre));
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'section-header';
+            headerDiv.textContent = `${genre} Series`;
+            ss.appendChild(headerDiv);
+            
+            const gridDiv = document.createElement('div');
+            gridDiv.className = 'movie-grid';
+            
+            if(series.length > 0) {
+                series.slice(0, 12).forEach(item => {
+                    gridDiv.innerHTML += createCard(item);
+                });
+            } else {
+                for(let i = 0; i < 12; i++) {
+                    gridDiv.innerHTML += createCard({
+                        id: 200 + i,
+                        title: `${genre} Series ${i+1}`,
+                        year: 2024,
+                        rating: 8.5,
+                        type: "Series",
+                        poster: `https://picsum.photos/seed/${genre}s${i}/600/900`
+                    });
+                }
+            }
+            
+            ss.appendChild(gridDiv);
+            lucide.createIcons();
+        }
+
+        function showTVShowsPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('tvshows-page').style.display = 'block';
+            
+            const grid = document.getElementById('tvshows-grid');
+            const tvshows = allContent.filter(item => item.type === 'Series');
+            grid.innerHTML = '';
+            tvshows.forEach(item => {
+                grid.innerHTML += createCard(item);
+            });
+            lucide.createIcons();
+            updateNavActive('nav-tvshows');
+        }
+
+        // ========== লাইব্রেরি ফাংশন ==========
+        function showLibraryPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('library-page').style.display = 'block';
+            updateNavActive('nav-library');
+            
+            // সর্ট ফিল্টার
+            const sortFilter = document.getElementById('sort-filter');
+            sortFilter.innerHTML = '';
+            sortOptions.forEach(option => {
+                const chip = document.createElement('span');
+                chip.className = `filter-chip ${option === 'Top Rated' ? 'active' : ''}`;
+                chip.textContent = option;
+                chip.onclick = () => filterLibrary('sort', option);
+                sortFilter.appendChild(chip);
+            });
+            
+            // কান্ট্রি ফিল্টার
+            const countryFilter = document.getElementById('country-filter');
+            countryFilter.innerHTML = '';
+            countries.forEach(country => {
+                const chip = document.createElement('span');
+                chip.className = `filter-chip ${country === 'All Regions' ? 'active' : ''}`;
+                chip.textContent = country;
+                chip.onclick = () => filterLibrary('country', country);
+                countryFilter.appendChild(chip);
+            });
+            
+            // জেনার ফিল্টার
+            const genreFilter = document.getElementById('genre-filter');
+            genreFilter.innerHTML = '';
+            libraryGenres.forEach(genre => {
+                const chip = document.createElement('span');
+                chip.className = `filter-chip ${genre === 'All Genres' ? 'active' : ''}`;
+                chip.textContent = genre;
+                chip.onclick = () => filterLibrary('genre', genre);
+                genreFilter.appendChild(chip);
+            });
+            
+            // ইয়ার ফিল্টার
+            const yearFilter = document.getElementById('year-filter');
+            yearFilter.innerHTML = '';
+            years.forEach(year => {
+                const chip = document.createElement('span');
+                chip.className = `filter-chip ${year === 'All Time Periods' ? 'active' : ''}`;
+                chip.textContent = year;
+                chip.onclick = () => filterLibrary('year', year);
+                yearFilter.appendChild(chip);
+            });
+            
+            applyLibraryFilters();
+        }
+
+        function filterLibrary(type, value) {
+            if(type === 'sort') {
+                document.querySelectorAll('#sort-filter .filter-chip').forEach(chip => chip.classList.remove('active'));
+            } else if(type === 'country') {
+                document.querySelectorAll('#country-filter .filter-chip').forEach(chip => chip.classList.remove('active'));
+            } else if(type === 'genre') {
+                document.querySelectorAll('#genre-filter .filter-chip').forEach(chip => chip.classList.remove('active'));
+            } else if(type === 'year') {
+                document.querySelectorAll('#year-filter .filter-chip').forEach(chip => chip.classList.remove('active'));
+            }
+            
+            event.target.classList.add('active');
+            
+            if(type === 'sort') currentFilters.sort = value;
+            if(type === 'country') currentFilters.country = value;
+            if(type === 'genre') currentFilters.genre = value;
+            if(type === 'year') currentFilters.year = value;
+            
+            applyLibraryFilters();
+        }
+
+        function applyLibraryFilters() {
+            let filtered = [...allContent];
+            
+            // কান্ট্রি ফিল্টার
+            if(currentFilters.country !== 'All Regions') {
+                filtered = filtered.filter(item => item.country === currentFilters.country);
+            }
+            
+            // জেনার ফিল্টার
+            if(currentFilters.genre !== 'All Genres') {
+                filtered = filtered.filter(item => item.genres.includes(currentFilters.genre));
+            }
+            
+            // ইয়ার ফিল্টার
+            if(currentFilters.year !== 'All Time Periods') {
+                filtered = filtered.filter(item => item.year.toString() === currentFilters.year);
+            }
+            
+            // সর্ট ফিল্টার
+            if(currentFilters.sort === 'Top Rated') {
+                filtered = filtered.sort((a, b) => b.rating - a.rating);
+            } else if(currentFilters.sort === 'Newest') {
+                filtered = filtered.sort((a, b) => b.year - a.year);
+            } else if(currentFilters.sort === 'Oldest') {
+                filtered = filtered.sort((a, b) => a.year - b.year);
+            } else if(currentFilters.sort === 'Upcoming') {
+                filtered = filtered.filter(item => item.year > 2025);
+            } else if(currentFilters.sort === 'Trending') {
+                filtered = filtered.sort((a, b) => b.views - a.views);
+            }
+            
+            const grid = document.getElementById('library-results');
+            grid.innerHTML = '';
+            
+            if(filtered.length === 0) {
+                grid.innerHTML = '<div class="empty-watchlist">No results found.</div>';
+            } else {
+                filtered.forEach(item => {
+                    grid.innerHTML += createCard(item);
+                });
+            }
+            lucide.createIcons();
+        }
+
+        // ========== সার্চ ফাংশন ==========
+        document.getElementById('searchInput').addEventListener('keyup', function(e) {
+            if(e.key === 'Enter') {
+                const query = this.value.toLowerCase();
+                performSearch(query);
+            }
+        });
+
+        function performSearch(query) {
+            const results = allContent.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.genres.some(g => g.toLowerCase().includes(query))
+            );
+            
+            document.getElementById('search-query').innerHTML = `Search results for: "${query}"`;
+            
+            const resultsGrid = document.getElementById('search-results');
+            resultsGrid.innerHTML = '';
+            
+            if(results.length === 0) {
+                resultsGrid.innerHTML = '<div class="no-results">😕 No matches found<span>try different keywords</span></div>';
+            } else {
+                results.forEach(item => {
+                    resultsGrid.innerHTML += createCard(item);
+                });
+            }
+            
+            hideAllPages();
+            document.getElementById('search-page').style.display = 'block';
+            updateNavActive('');
+            
+            lucide.createIcons();
+        }
+
+        // ========== প্লেয়ার ফাংশন ==========
+        function openPlayer(id) {
+            scrollToTop();
+            
+            const item = allContent.find(i => i.id === id) || allContent[0];
+            currentItem = item;
+            
+            document.getElementById('story-text').innerText = item.description;
+            
+            const allowedGenres = item.genres.filter(g => ALLOWED_GENRES.includes(g));
+            
+            let genresHtml = '';
+            allowedGenres.forEach(genre => {
+                const colorClass = genreColors[genre] || 'action';
+                genresHtml += `<span class="genre-badge ${colorClass}">${genre}</span>`;
+            });
+            
+            const audioCount = item.audio || 3;
+            const ccCount = item.cc || 4;
+            
+            const commentsHtml = `
+                <div class="comment-section">
+                    <h3 style="margin-bottom:12px; font-size:15px;">Comments (17)</h3>
+                    <div class="comment-box">
+                        <div class="comment-avatar">JD</div>
+                        <div class="comment-content">
+                            <div><span class="comment-name">John Doe</span><span class="comment-time">2 hours ago</span></div>
+                            <div class="comment-text">Amazing episode! Can't wait for the next one.</div>
+                        </div>
+                    </div>
+                    <div class="comment-box">
+                        <div class="comment-avatar">JS</div>
+                        <div class="comment-content">
+                            <div><span class="comment-name">Jane Smith</span><span class="comment-time">5 hours ago</span></div>
+                            <div class="comment-text">The cinematography is just breathtaking!</div>
+                        </div>
+                    </div>
+                    <div class="comment-box">
+                        <div class="comment-avatar">MK</div>
+                        <div class="comment-content">
+                            <div><span class="comment-name">Mike Kim</span><span class="comment-time">1 day ago</span></div>
+                            <div class="comment-text">This drama is my favorite of the year.</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            const inWatchlist = watchlist.some(w => w.id === item.id);
+            const addListClass = inWatchlist ? 'added' : '';
+            const addListIcon = inWatchlist ? 'fa-solid fa-check' : 'fa-solid fa-plus';
+            const addListText = inWatchlist ? 'Added' : 'Add List';
+            
+            const playerHtml = `
+                <div class="banner-area" id="player-banner" onclick="this.classList.add('playing')">
+                    <iframe id="player-iframe" src="${item.videoUrl}" allowfullscreen></iframe>
+                    <div class="center-pause"><i class="fa-solid fa-play"></i></div>
+                </div>
+                <div class="main-tabs">
+                    <div class="main-tab active" onclick="switchMainTab('v-page', this)">Video</div>
+                    <div class="main-tab" onclick="switchMainTab('c-page', this)">Comment <span class="count-badge">17</span></div>
+                </div>
+                <div id="v-page" style="display:block;">
+                    <div class="info-container">
+                        <img class="poster-img" src="${item.poster}">
+                        <div class="meta-details">
+                            <h1>${item.title}</h1>
+                            <div class="meta-stats">
+                                <span><i class="fa-solid fa-star"></i> ${item.rating}</span>
+                                <div class="big-sep"></div>
+                                <span>${item.year}</span>
+                                <div class="big-sep"></div>
+                                <span>${item.country}</span>
+                            </div>
+                            <div class="genre-row">
+                                ${genresHtml}
+                            </div>
+                            <div class="meta-box-row">
+                                <div class="meta-box"><i class="fa-solid fa-headphones"></i> Audio: ${audioCount}/4</div>
+                                <div class="meta-box"><i class="fa-solid fa-closed-captioning"></i> CC: ${ccCount}/7</div>
+                            </div>
+                            <div class="dev-line">by Developer <svg class="blue-verify" viewBox="0 0 24 24"><path d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.97-.81-4.08s-2.69-1.27-4.08-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.98-.2-4.08.81s-1.27 2.69-.81 4.08c-1.31.67-2.19 1.91-2.19 3.34s.88 2.67 2.19 3.34c-.46 1.39-.21 2.97.8 4.08s2.69 1.27 4.08.81c.66 1.31 1.91 2.19 3.34 2.19s2.67-.88 3.34-2.19c1.39.46 2.97.2 4.08-.81s1.27-2.69.81-4.08c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.35-6.2 6.78z"></path></svg></div>
+                            <div class="rate-box" onclick="alert('Thanks for rating!')">
+                                <i class="fa-regular fa-star"></i>
+                                <span class="rate-text">Rate now</span>
+                            </div>
+                        </div>
+                        <div onclick="openSheet('story-sheet')" style="position:absolute; right:0; bottom:8px; font-size:11px; color:#555; cursor:pointer;">More Info <i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div class="action-row">
+                        <div class="act-unit" onclick="alert('Trailer popup active')"><div class="circle-icon"><i class="fa-solid fa-play"></i></div>Trailer</div>
+                        <div class="act-unit ${addListClass}" id="watchlist-btn" onclick="toggleWatchlistFromPlayer()"><div class="circle-icon"><i class="${addListIcon}"></i></div><span>${addListText}</span></div>
+                        <div class="act-unit" onclick="handleFavorite(this)"><div class="circle-icon"><i class="fa-solid fa-heart"></i></div><span>Favorite</span></div>
+                        <div class="act-unit" onclick="shareNow()">
+                            <div class="share-stack">
+                                <div class="s-icon tg-c"><i class="fa-brands fa-telegram"></i></div>
+                                <div class="s-icon wa-c"><i class="fa-brands fa-whatsapp"></i></div>
+                                <div class="s-icon fb-c"><i class="fa-brands fa-facebook-f"></i></div>
+                            </div>Share
+                        </div>
+                    </div>
+                    <div class="sub-tabs">
+                        <div class="sub-tab active" id="btn-ep" onclick="switchSub('ep-view', 'btn-ep')"><i class="fa-solid fa-tv"></i> Episodes</div>
+                        <div class="sub-tab" id="btn-srv" onclick="switchSub('srv-view', 'btn-srv')"><i class="fa-solid fa-server"></i> Server <span class="count-badge" id="srv-count">3</span></div>
+                        <div style="flex:1"></div>
+                        <div onclick="openSheet('ep-sheet')" style="font-size:11px; color:#555; cursor:pointer;">All Episodes <i class="fa-solid fa-chevron-right"></i></div>
+                    </div>
+                    <div id="ep-view" style="display:block;"><div class="ep-scroll" id="main-list"></div></div>
+                    <div id="srv-view" style="display:none;"><div class="srv-list" id="server-list"></div></div>
+                    <div class="related-section">
+                        <div class="section-title"><i class="fa-solid fa-fire"></i> Related Dramas</div>
+                        <div class="post-grid" id="related-grid"></div>
+                    </div>
+                </div>
+                <div id="c-page" style="display:none;">
+                    ${commentsHtml}
+                </div>
+            `;
+
+            document.getElementById('player-container').innerHTML = playerHtml;
+            
+            hideAllPages();
+            document.getElementById('player-page').style.display = 'block';
+
+            renderEpisodes(item.episodes || 24);
+            renderServers();
+            renderRelatedPosts(item.genres, item.id);
+            lucide.createIcons();
+        }
+
+        function toggleWatchlistFromPlayer() {
+            const added = toggleWatchlist(currentItem);
+            const btn = document.getElementById('watchlist-btn');
+            if(btn) {
+                if(added) {
+                    btn.classList.add('added');
+                    btn.classList.remove('removed');
+                    const icon = btn.querySelector('.circle-icon i');
+                    const text = btn.querySelector('span');
+                    if(icon) icon.className = 'fa-solid fa-check';
+                    if(text) text.innerText = 'Added';
+                } else {
+                    btn.classList.remove('added');
+                    btn.classList.add('removed');
+                    const icon = btn.querySelector('.circle-icon i');
+                    const text = btn.querySelector('span');
+                    if(icon) icon.className = 'fa-solid fa-plus';
+                    if(text) text.innerText = 'Add List';
+                }
+            }
+        }
+
+        function handleFavorite(el) {
+            el.classList.toggle('favorited');
+            const text = el.querySelector('span');
+            if(text) text.innerText = el.classList.contains('favorited') ? 'Favorited' : 'Favorite';
+        }
+
+        function closePlayer() {
+            document.getElementById('player-page').style.display = 'none';
+            showHome();
+        }
+
+        function switchSub(id, btnId) {
+            document.getElementById('ep-view').style.display = id === 'ep-view' ? 'block' : 'none';
+            document.getElementById('srv-view').style.display = id === 'srv-view' ? 'block' : 'none';
+            document.querySelectorAll('.sub-tab').forEach(s => s.classList.remove('active'));
+            document.getElementById(btnId).classList.add('active');
+        }
+
+        function renderEpisodes(totalEps = 24) {
+            const main = document.getElementById('main-list');
+            const full = document.getElementById('full-grid');
+            if(!main) return;
+            main.innerHTML = '';
+            if(full) full.innerHTML = '';
+            
+            const wave = `<div class="wave-anim"><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div></div>`;
+            
+            for (let i = 1; i <= totalEps; i++) {
+                let n = i < 10 ? '0'+i : i;
+                let act = (i === activeEp ? 'active playing' : '');
+                let content = (i === activeEp ? wave : n);
+                let html = `<div class="ep-box ${act}" onclick="activeEp=${i}; renderEpisodes(${totalEps});">${content}</div>`;
+                main.innerHTML += html;
+                if(full) full.innerHTML += html;
+            }
+        }
+
+        function renderServers() {
+            const list = document.getElementById('server-list');
+            if(!list) return;
+            list.innerHTML = '';
+            const servers = ["VidSrc", "VidRock", "Server 3", "Server 4"];
+            servers.forEach((s, i) => {
+                list.innerHTML += `<div class="srv-btn ${i===0?'active':'inactive'}" onclick="alert('Switching to ${s}')">${s}</div>`;
+            });
+            const countBadge = document.getElementById('srv-count');
+            if(countBadge) countBadge.innerText = servers.length;
+        }
+
+        // ===== রিলেটেড পোস্ট =====
+        function renderRelatedPosts(genres, currentId) {
+            const grid = document.getElementById('related-grid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            
+            const related = allContent.filter(item => 
+                item.id !== currentId && 
+                item.genres.some(g => genres.includes(g))
+            ).slice(0, 6);
+            
+            if(related.length === 0) {
+                const random = allContent.filter(item => item.id !== currentId).slice(0, 6);
+                random.forEach(item => {
+                    grid.innerHTML += createRelatedCard(item);
+                });
+            } else {
+                related.forEach(item => {
+                    grid.innerHTML += createRelatedCard(item);
+                });
+            }
+        }
+
+        function createRelatedCard(item) {
+            return `
+                <div class="post-card" onclick="openPlayer(${item.id})">
+                    <span class="post-badge">${item.type}</span>
+                    <img class="post-thumb" src="${item.poster}" alt="${item.title}">
+                    <div class="post-title">${item.title}</div>
+                </div>
+            `;
+        }
+
+        function shareNow() { 
+            if (navigator.share) { 
+                navigator.share({ title: currentItem.title, url: window.location.href }); 
+            } else { 
+                alert('Link Copied!'); 
+            } 
+        }
+
+        function openSheet(id) { 
+            document.getElementById('sheet-overlay').style.display='block'; 
+            document.getElementById(id).classList.add('sheet-active'); 
+        }
+
+        function closeAllSheets() { 
+            document.getElementById('sheet-overlay').style.display='none'; 
+            document.querySelectorAll('.bottom-sheet').forEach(s=>s.classList.remove('sheet-active')); 
+        }
+
+        function switchMainTab(id, btn) {
+            document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('v-page').style.display = id === 'v-page' ? 'block' : 'none';
+            document.getElementById('c-page').style.display = id === 'c-page' ? 'block' : 'none';
+        }
+
+        function showHome() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('home-view').style.display = 'block';
+            renderHome();
+            updateNavActive('nav-home');
+        }
+
+        function hideAllPages() {
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('movie-page').style.display = 'none';
+            document.getElementById('series-page').style.display = 'none';
+            document.getElementById('player-page').style.display = 'none';
+            document.getElementById('watchlist-page').style.display = 'none';
+            document.getElementById('search-page').style.display = 'none';
+            document.getElementById('tvshows-page').style.display = 'none';
+            document.getElementById('library-page').style.display = 'none';
+            document.getElementById('privacy-page').style.display = 'none';
+            document.getElementById('disclaimer-page').style.display = 'none';
+            document.getElementById('about-page').style.display = 'none';
+        }
+
+        function updateNavActive(activeId) {
+            document.querySelectorAll('.nav-link').forEach(n => n.classList.remove('active'));
+            if(activeId) document.getElementById(activeId).classList.add('active');
+        }
+
+        function showPrivacyPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('privacy-page').style.display = 'block';
+            updateNavActive('');
+        }
+
+        function showDisclaimerPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('disclaimer-page').style.display = 'block';
+            updateNavActive('');
+        }
+
+        function showAboutPage() {
+            scrollToTop();
+            hideAllPages();
+            document.getElementById('about-page').style.display = 'block';
+            updateNavActive('');
+        }
+
+        function openSidebar() {
+            document.getElementById('sidebar').classList.add('active');
+            document.getElementById('sidebarOverlay').classList.add('active');
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+        }
+        
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('sidebarOverlay').classList.remove('active');
+        }
+
+        function openThemeModal() {
+            document.getElementById('themeModal').style.display = 'flex';
+        }
+        
+        function showLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const name = document.getElementById('loginName').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if(email && name && password) {
+                alert(`Welcome ${name}! Login successful (demo)`);
+                closeLoginModal();
+            } else {
+                alert('Please fill all fields');
+            }
+        }
+        
+        function confirmClearCache() {
+            document.getElementById('confirmModal').style.display = 'flex';
+            closeSidebar();
+        }
+        
+        function clearCache() {
+            localStorage.clear();
+            watchlist = [];
+            updateWatchlistCount();
+            document.getElementById('confirmModal').style.display = 'none';
+            alert('Cache cleared successfully!');
+            showHome();
+        }
+        
+        const solCol = ['#f39c12', '#e74c3c', '#2ecc71', '#3498db', '#9b59b6', '#1abc9c', '#e67e22', '#00cec9', '#fdcb6e', '#6c5ce7'];
+        const graCol = ['linear-gradient(135deg, #f093fb, #f5576c)', 'linear-gradient(135deg, #5ee7df, #b490ca)', 'linear-gradient(135deg, #f6d365, #fda085)', 'linear-gradient(135deg, #84fab0, #8fd3f4)', 'linear-gradient(135deg, #a1c4fd, #c2e9fb)'];
+
+        function applyTheme(c) {
+            const main = c.includes('gradient') ? c.match(/#[a-f0-9]{6}/gi)[0] : c;
+            document.documentElement.style.setProperty('--theme-color', main);
+        }
+
+        solCol.forEach(c => { 
+            const d=document.createElement('div'); 
+            d.className = 'color-box';
+            d.style.background = c;
+            d.onclick = () => applyTheme(c);
+            document.getElementById('solids').appendChild(d); 
+        });
+        
+        graCol.forEach(c => { 
+            const d=document.createElement('div'); 
+            d.className = 'color-box';
+            d.style.background = c;
+            d.onclick = () => applyTheme(c);
+            document.getElementById('grads').appendChild(d); 
+        });
+
+        function setMode(mode) {
+            document.body.classList.toggle('light-mode', mode === 'light');
+            document.getElementById('themeModal').style.display = 'none';
+            lucide.createIcons();
+        }
+
+        let slideIndex = 0;
+        const totalSlides = 12;
+        setInterval(() => {
+            slideIndex = (slideIndex + 1) % totalSlides;
+            if (document.getElementById('sw')) {
+                document.getElementById('sw').style.transform = `translateX(-${slideIndex * 100}%)`;
+            }
+        }, 2000);
+
+        const dramaTitles = ["Hidden Love", "The Untamed", "Crash Landing on You", "Train to Busan", "Squid Game"];
+        let i = 0, j = 0, isDeleting = false;
+        
+        function typeEffect() {
+            const input = document.getElementById('searchInput');
+            if (!input) return;
+            
+            const currentTitle = dramaTitles[i];
+            
+            if (isDeleting) {
+                input.placeholder = "Search " + currentTitle.substring(0, j - 1);
+                j--;
+                if (j === 0) {
+                    isDeleting = false;
+                    i = (i + 1) % dramaTitles.length;
+                }
+            } else {
+                input.placeholder = "Search " + currentTitle.substring(0, j + 1);
+                j++;
+                if (j === currentTitle.length) {
+                    isDeleting = true;
+                    setTimeout(typeEffect, 2000);
+                    return;
+                }
+            }
+            
+            setTimeout(typeEffect, isDeleting ? 100 : 200);
+        }
+
+        window.addEventListener('popstate', function(event) {
+            if(document.getElementById('player-page').style.display === 'block') {
+                closePlayer();
+            } else if(document.getElementById('themeModal').style.display === 'flex') {
+                document.getElementById('themeModal').style.display = 'none';
+            } else if(document.getElementById('sheet-overlay').style.display === 'block') {
+                closeAllSheets();
+            } else if(document.getElementById('sidebar').classList.contains('active')) {
+                closeSidebar();
+            } else if(document.getElementById('search-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('movie-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('series-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('tvshows-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('library-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('watchlist-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('privacy-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('disclaimer-page').style.display === 'block') {
+                showHome();
+            } else if(document.getElementById('about-page').style.display === 'block') {
+                showHome();
+            } else {
+                history.pushState(null, null, window.location.href);
+            }
+        });
+
+        history.pushState(null, null, window.location.href);
+
+        window.onload = () => {
+            renderHome();
+            setTimeout(typeEffect, 500);
+        };
+        
+        window.closeAll = closeAllSheets;
+    </script>
+</body>
+</html>
